@@ -123,5 +123,18 @@
   <p>実機ではXetを使わない方法で取得が完了し、同じ日本語サンプルからモデル単体で「こんにちは」と認識できました。WebUIの生成操作とは別の確認です。</p>
   <p>出典：<a href="https://www.olares.com/docs/use-cases/whisper-webui#manually-download-models">Olares公式のモデル取得手順</a> ／ <a href="https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables#hfhubdisablexet">Hugging FaceのXet設定</a> ／ <a href="https://huggingface.co/openai/whisper-large-v3">OpenAIのモデル評価</a></p>
 </section>
+<section>
+  <h2>モデル取得後もWebUIで「Error」が出る場合</h2>
+  <p>ページを更新し、短いテスト音声で再確認します。<b>large-v2</b> と <b>large-v3</b> の両方で失敗する場合は、モデルを入れ直す前に、Whisper-WebUIだけを再起動します。</p>
+  <div class="warn"><b>共有アプリの場合：</b> 停止すると処理中の文字起こしは中断されます。ほかの利用者が作業していないことを管理者に確認してください。アンインストールやOlares本体の再起動は不要です。</div>
+  <ol>
+    <li>Olaresの <b class="ui">マーケット</b> → <b class="ui">自分のOlares</b> → <b class="ui">公式</b> で <b>Whisper-WebUI</b> を探します。別アプリの「Faster-Whisper Large V3」ではありません。</li>
+    <li>Whisper-WebUIの <b class="ui">開く</b> ボタン横のメニューで <b class="ui">停止</b> を選び、<b class="ui">停止済み</b> と表示されるまで待ちます。</li>
+    <li>同じメニューで <b class="ui">再開</b> を選びます。GPUの選択を求められた実機では、利用可能なNVIDIA GPUを選択し、<b class="ui">起動</b> を押しました。ほかのアプリやアクセラレータの設定は変更しません。</li>
+    <li><b class="ui">開く</b> が表示されたらWebUIを開き直し、短い録音を入れます。<b class="ui">Model</b> を <b>large-v3</b>、<b class="ui">Language</b> を <b>japanese</b>、<b class="ui">File Format</b> を <b>txt</b> にして生成します。出力欄の本文とTXTファイルの両方を確認します。</li>
+  </ol>
+  <div class="note"><b>復旧の確認（2026年12月18日）：</b> 停止・再開の後、同じ公開の日本語音声をWebUIでlarge-v3にかけると「こんにちは。」と表示され、<code>whisper-ja-smoke.txt</code> が生成されました。再起動前のエラーの根本原因は未特定です。</div>
+  <p>再起動後もエラーが続く場合は、管理者にエラーの時刻・アプリのバージョン・使用したモデル名を伝え、Whisper-WebUIのログを確認してもらいます。トークンや会議音声を添える必要はありません。</p>
+</section>
 </body>
 </html>
