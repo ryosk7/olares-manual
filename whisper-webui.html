@@ -96,6 +96,9 @@
     <li><b class="ui">GENERATE SUBTITLE FILE</b> を押します。結果が出たら、文字起こし欄の下からファイルをダウンロードし、内容を確認します。</li>
   </ol>
   <figure><img src="shots/whisper/doc-file-interface.jpg" alt="Whisper-WebUIのFileタブ。ファイル入力とモデル・言語設定の画面"><figcaption>ファイルを入れるFileタブ（表示例）。出典：Olares公式ドキュメント。</figcaption></figure>
+  <h3>実機での動作確認</h3>
+  <p>Olares OS 1.12.8・Whisper-WebUI公式版で、公開の日本語音声を large-v2、Japanese、TXT で処理し、「こんにちは。」とTXTファイルが生成されることを確認しました。</p>
+  <figure><img src="shots/whisper/smoke-result.jpg" alt="出力欄に「こんにちは。」と表示され、右側にTXTファイルが生成された画面"><figcaption>実機での確認結果。テスト音声：<a href="https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF.wav">Fukujinzuke（Lingua Libre）</a>、<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
   <div class="note">初回はモデルの読み込みで時間がかかることがあります。話者の区別が不要なら、最初は話者分離をオンにせずに試します。</div>
   <p>関連資料：<a href="https://www.olares.com/docs/use-cases/whisper-webui">Whisper-WebUI公式ガイド</a> ／ <a href="https://www.olares.com/docs/manual/hugging-face-access">Hugging Faceアクセスの設定</a></p>
 </section>
