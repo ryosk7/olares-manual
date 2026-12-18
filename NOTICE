@@ -14,4 +14,10 @@ used unmodified.
 Olares and LarePass are products of Bytetrade (beclab). This manual is an
 unofficial guide and is not affiliated with or endorsed by them.
 
-All other screenshots were captured from the author's own Olares device.
+The following additional Olares documentation images were resized and converted to JPEG:
+  shots/whisper/doc-token-variable.jpg <- olares/market-hugging-face-token.webp
+  shots/whisper/doc-file-interface.jpg <- use-cases/whisper-webui-interface.png
+
+shots/whisper/hf-consent.jpg and shots/whisper/hf-granted.jpg are cropped
+screenshots of Hugging Face. All other screenshots were captured from
+the author's own Olares device.

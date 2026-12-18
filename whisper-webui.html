@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Olares 録音ファイル文字起こしマニュアル</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm;
+    @bottom-center { content: counter(page); font-size: 9pt; color: #888; } }
+  * { box-sizing: border-box; }
+  body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", sans-serif; color: #1d1d1f; font-size: 10.5pt; line-height: 1.7; margin: 0; }
+  h1 { font-size: 26pt; margin: 0 0 6mm; letter-spacing: .02em; }
+  h2 { font-size: 16pt; border-bottom: 2.5px solid #2f6bff; padding-bottom: 2mm; margin: 0 0 5mm; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; break-after: avoid; }
+  section { break-before: page; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .sub { font-size: 13pt; color: #555; margin-bottom: 14mm; }
+  .cover .meta { font-size: 10pt; color: #666; }
+  .cover img { width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.18); margin-bottom: 10mm; }
+  .toc ol { padding-left: 6mm; font-size: 11.5pt; line-height: 2.1; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #d6d6db; border-radius: 4px; display: block; }
+  figure.half img { width: 78%; margin: 0 auto; }
+  figcaption { font-size: 9pt; color: #555; margin-top: 1.5mm; text-align: center; }
+  .step { display: flex; gap: 3mm; align-items: baseline; margin: 5mm 0 1mm; break-after: avoid; }
+  .num { flex: none; background: #2f6bff; color: #fff; border-radius: 50%; width: 7mm; height: 7mm; line-height: 7mm; text-align: center; font-weight: 700; font-size: 10pt; }
+  .step p { margin: 0; }
+  .note { background: #f2f6ff; border-left: 4px solid #2f6bff; padding: 2.5mm 4mm; margin: 4mm 0; border-radius: 3px; break-inside: avoid; }
+  .warn { background: #fff4ef; border-left: 4px solid #f2622e; padding: 2.5mm 4mm; margin: 4mm 0; border-radius: 3px; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 3mm 0 5mm; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid #d6d6db; padding: 1.8mm 3mm; text-align: left; vertical-align: top; }
+  th { background: #f4f4f6; white-space: nowrap; }
+  b.ui { background: #eef0f4; border-radius: 3px; padding: 0 1.5mm; font-weight: 600; }
+  ul { margin: 1mm 0 3mm; padding-left: 6mm; }
+  body { counter-reset: ch fig; }
+  h2:not(.nonum) { counter-increment: ch; }
+  h2:not(.nonum)::before { content: counter(ch) ". "; }
+  figcaption { counter-increment: fig; }
+  figcaption::before { content: "図" counter(fig) "　"; font-weight: 600; }
+
+  .banner { max-width: 105mm; margin: 2mm 0 4mm; }
+  .banner img { width: 100%; }
+  code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <h1>Olares 録音ファイル文字起こしマニュアル</h1>
+  <div class="sub">Whisper-WebUIで録音済みの音声や動画を文字起こしする</div>
+  <div class="meta">対象：Olares One／Whisper-WebUI V3（Marketの公式版）<br>画面は製品のバージョンや言語設定によって異なります。</div>
+</div>
+
+<section>
+  <h2>初回セットアップ：モデルへのアクセスを許可する</h2>
+  <p>Whisper-WebUI V3は、初回起動時に文字起こし用のモデルと、話者を区別するための2種類のモデルを取得します。話者の区別を使わない場合でも、初期化には両方の利用許可が必要です。</p>
+  <ol>
+    <li><a href="https://huggingface.co/login">Hugging Faceのログイン画面</a>で、トークンを発行するアカウントにログインします。</li>
+    <li><a href="https://huggingface.co/pyannote/speaker-diarization-3.1">speaker-diarization-3.1</a> と <a href="https://huggingface.co/pyannote/segmentation-3.0">segmentation-3.0</a> を開きます。</li>
+    <li>各ページの説明文の上にある同意欄で、<b class="ui">Company/university</b>（所属）と <b class="ui">Website</b> を入力します。利用条件を確認し、<b class="ui">Agree and access repository</b> を選びます。メールアドレスとユーザー名がモデル提供元に共有されます。</li>
+    <li>両ページに <b>You have been granted access to this model</b> と表示されることを確認します。</li>
+  </ol>
+  <figure class="half"><img src="shots/whisper/hf-consent.jpg" alt="Hugging Faceの同意欄。所属とWebサイトを入力し、Agree and access repositoryを押す"><figcaption>モデルの同意欄。各ページで操作します。</figcaption></figure>
+  <figure class="banner"><img src="shots/whisper/hf-granted.jpg" alt="モデルへのアクセスが許可された状態"><figcaption>利用許可が取れたときの表示。</figcaption></figure>
+</section>
+
+<section>
+  <h2>初回セットアップ：トークンを登録する（管理者）</h2>
+  <ol>
+    <li>同じHugging Faceアカウントの <a href="https://huggingface.co/settings/tokens">Access Tokens</a> で読み取り用トークンを作成します。対象の公開ゲート付きリポジトリを読み取れる設定にし、書き込み権限は付けません。</li>
+    <li>Olaresにログインします。LarePassでの認証は<a href="manual.html">基本操作マニュアル</a>の第1章を参照してください。</li>
+    <li><b class="ui">設定</b> → <b class="ui">詳細設定（Advanced）</b> → <b class="ui">システム環境変数の管理</b> を開きます。<code>OLARES_SYSTEM_HUGGINGFACE_TOKEN</code> の編集ボタンを選びます。</li>
+    <li>値にトークンを貼り付け、<b class="ui">確認（Confirm）</b>、続いて <b class="ui">適用（Apply）</b> を選びます。編集ボタンがなければ管理者に依頼してください。</li>
+  </ol>
+  <figure><img src="shots/whisper/doc-token-variable.jpg" alt="Whisper-WebUIのMarket詳細に表示されるHF_TOKENと参照元のシステム環境変数"><figcaption>Marketの必要な権限欄で参照元を確認できます。出典：Olares公式ドキュメント。</figcaption></figure>
+  <div class="warn">トークンをチャット、メール、スクリーンショットに残さないでください。すでに設定されている値は、同じ変数を参照する他のアプリにも影響するため、管理者が確認せずに上書きしないでください。</div>
+</section>
+
+<section>
+  <h2>Whisper-WebUIを開く</h2>
+  <ol>
+    <li><b class="ui">マーケット</b>で <b>Whisper-WebUI</b> を検索し、公式版（Official）を選びます。</li>
+    <li>未導入なら <b class="ui">入手</b> → <b class="ui">インストール</b> を選び、完了まで待ちます。インストールにはクラスター管理者権限が必要です。</li>
+    <li>すでに導入済みなら <b class="ui">開く</b>、またはLaunchpadの <b class="ui">Whisper WebUI</b> を選びます。<b class="ui">File</b> タブが表示されれば、文字起こしに進めます。</li>
+  </ol>
+  <figure><img src="shots/whisper/market.jpg" alt="MarketのWhisper-WebUI詳細。インストール済みの場合は開くボタンが表示される"><figcaption>Marketでの表示例。導入済みの場合は「開く」。</figcaption></figure>
+  <p>初回にモデルを取得する間は、Model Consoleが表示されることがあります。<b class="ui">Failed</b> と出たら <b class="ui">Diagnostics</b> を確認します。<code>repository is gated</code> とあれば、両モデルの利用許可とトークンのアカウント・読み取り権限を確認し、設定を反映してから <b class="ui">Retry</b> を押します。</p>
+  <figure class="half"><img src="shots/whisper/model-retry.jpg" alt="モデル取得がFailedになった状態と右下にあるRetryボタン"><figcaption>モデル取得の失敗例。原因を解消してから右下のRetryを押します。</figcaption></figure>
+  <div class="note">トークンを更新しても反映されない場合は、<a href="https://www.olares.com/docs/manual/hugging-face-access#check-model-access">公式手順</a>で設定の反映方法を確認してください。既存データのあるアプリをすぐにアンインストールしないでください。</div>
+</section>
+
+<section>
+  <h2>録音ファイルを文字起こしする</h2>
+  <ol>
+    <li><b class="ui">File</b> タブに音声または動画を入れます。公式ガイド上の上限は500 MBです。最初は機密情報を含まない短い録音で試してください。</li>
+    <li><b class="ui">Model</b> は初回なら <b>large-v2</b>、<b class="ui">Language</b> は日本語なら <b>Japanese</b> を選びます。言語が不明なら <b>Automatic Detection</b> を選べます。翻訳せず日本語で出力したい場合は、英語への翻訳をオフにします。</li>
+    <li><b class="ui">File Format</b> で、文字だけなら <b>TXT</b>、時刻付きの字幕なら <b>SRT</b> を選びます。</li>
+    <li><b class="ui">GENERATE SUBTITLE FILE</b> を押します。結果が出たら、文字起こし欄の下からファイルをダウンロードし、内容を確認します。</li>
+  </ol>
+  <figure><img src="shots/whisper/doc-file-interface.jpg" alt="Whisper-WebUIのFileタブ。ファイル入力とモデル・言語設定の画面"><figcaption>ファイルを入れるFileタブ（表示例）。出典：Olares公式ドキュメント。</figcaption></figure>
+  <div class="note">初回はモデルの読み込みで時間がかかることがあります。話者の区別が不要なら、最初は話者分離をオンにせずに試します。</div>
+  <p>関連資料：<a href="https://www.olares.com/docs/use-cases/whisper-webui">Whisper-WebUI公式ガイド</a> ／ <a href="https://www.olares.com/docs/manual/hugging-face-access">Hugging Faceアクセスの設定</a></p>
+</section>
+</body>
+</html>
