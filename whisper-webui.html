@@ -37,6 +37,10 @@
   figcaption { counter-increment: fig; }
   figcaption::before { content: "図" counter(fig) "　"; font-weight: 600; }
 
+  .cover h1 { font-size: 23pt; }
+  .file-interface img { width: 57%; margin: 0 auto; }
+  .validation { break-inside: avoid; }
+  pre { font-size: 9pt; white-space: pre-wrap; overflow-wrap: anywhere; }
   .banner { max-width: 105mm; margin: 2mm 0 4mm; }
   .banner img { width: 100%; }
   code { overflow-wrap: anywhere; }
@@ -95,12 +99,42 @@
     <li><b class="ui">File Format</b> で、文字だけなら <b>TXT</b>、時刻付きの字幕なら <b>SRT</b> を選びます。</li>
     <li><b class="ui">GENERATE SUBTITLE FILE</b> を押します。結果が出たら、文字起こし欄の下からファイルをダウンロードし、内容を確認します。</li>
   </ol>
-  <figure><img src="shots/whisper/doc-file-interface.jpg" alt="Whisper-WebUIのFileタブ。ファイル入力とモデル・言語設定の画面"><figcaption>ファイルを入れるFileタブ（表示例）。出典：Olares公式ドキュメント。</figcaption></figure>
-  <h3>実機での動作確認</h3>
+  <figure class="file-interface"><img src="shots/whisper/doc-file-interface.jpg" alt="Whisper-WebUIのFileタブ。ファイル入力とモデル・言語設定の画面"><figcaption>ファイルを入れるFileタブ（表示例）。出典：Olares公式ドキュメント。</figcaption></figure>
+  <div class="validation"><h3>実機での動作確認</h3>
   <p>Olares OS 1.12.8・Whisper-WebUI公式版で、公開の日本語音声を large-v2、Japanese、TXT で処理し、「こんにちは。」とTXTファイルが生成されることを確認しました。</p>
-  <figure><img src="shots/whisper/smoke-result.jpg" alt="出力欄に「こんにちは。」と表示され、右側にTXTファイルが生成された画面"><figcaption>実機での確認結果。テスト音声：<a href="https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF.wav">Fukujinzuke（Lingua Libre）</a>、<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
-  <div class="note">初回はモデルの読み込みで時間がかかることがあります。話者の区別が不要なら、最初は話者分離をオンにせずに試します。</div>
-  <p>関連資料：<a href="https://www.olares.com/docs/use-cases/whisper-webui">Whisper-WebUI公式ガイド</a> ／ <a href="https://www.olares.com/docs/manual/hugging-face-access">Hugging Faceアクセスの設定</a></p>
+  <figure><img src="shots/whisper/smoke-result.jpg" alt="出力欄に「こんにちは。」と表示され、右側にTXTファイルが生成された画面"><figcaption>実機での確認結果。テスト音声：<a href="https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF.wav">Fukujinzuke（Lingua Libre）</a>、<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure></div>
+</section>
+<section>
+  <h2>精度を優先するときは large-v3 を選ぶ</h2>
+  <ol>
+    <li>Whisper-WebUIの <b class="ui">File</b> タブで音声を入れ、<b class="ui">Model</b> で <b>large-v3</b> を選びます。日本語の会議なら <b class="ui">Language</b> は <b>japanese</b>、本文だけなら <b class="ui">File Format</b> は <b>txt</b> にします。</li>
+    <li><b class="ui">GENERATE SUBTITLE FILE</b> を押します。初回はモデルの取得で時間がかかることがあります。<b>large-v2</b> もそのまま残るので、必要なら同じ欄で戻せます。アプリの入れ直しは不要です。</li>
+  </ol>
+  <figure><img src="shots/whisper/large-v3-selection.jpg" alt="Modelでlarge-v3、Languageでjapanese、File Formatでtxtを選んだ状態"><figcaption>日本語の会議録音をTXTにする場合の画面。</figcaption></figure>
+  <div class="note">Marketで別途入れた「Faster-Whisper Large V3」と、Whisper-WebUIのモデル欄は別です。導入済みでも、そのモデルがWebUIのキャッシュにあるとは限りません。OpenAIの複数言語での評価ではlarge-v3の認識誤りはlarge-v2より相対で10〜20%少なくなりましたが、個別の録音で同じ改善が出るとは限りません。</div>
+  <h3>初回の取得で止まる場合（管理者）</h3>
+  <p>Launchpadの <b class="ui">Whisper Terminal</b> を開き、Whisper-WebUI用のキャッシュにモデルを取得します。</p>
+  <pre>hf download Systran/faster-whisper-large-v3 \
+  --cache-dir /Whisper-WebUI/models/Whisper/faster-whisper</pre>
+  <p>端末に <code>xet_get</code> と <code>Permission denied</code> が出る場合は、以下のように、そのダウンロードに限ってXetを使わずに試します。システム全体の権限や環境変数は変更しません。</p>
+  <pre>HF_HUB_DISABLE_XET=1 hf download Systran/faster-whisper-large-v3 \
+  --cache-dir /Whisper-WebUI/models/Whisper/faster-whisper</pre>
+  <p>取得が終わったらWhisper-WebUIを更新して <b>large-v3</b> を選び直し、短い録音で出力が生成されることを確認します。権限エラーが続く場合は、管理者がキャッシュの書き込み権限を確認してください。</p>
+  <p>実機ではXetを使わない方法で取得が完了し、同じ日本語サンプルからモデル単体で「こんにちは」と認識できました。WebUIの生成操作とは別の確認です。</p>
+  <p>出典：<a href="https://www.olares.com/docs/use-cases/whisper-webui#manually-download-models">Olares公式のモデル取得手順</a> ／ <a href="https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables#hfhubdisablexet">Hugging FaceのXet設定</a> ／ <a href="https://huggingface.co/openai/whisper-large-v3">OpenAIのモデル評価</a></p>
+</section>
+<section>
+  <h2>モデル取得後もWebUIで「Error」が出る場合</h2>
+  <p>ページを更新し、短いテスト音声で再確認します。<b>large-v2</b> と <b>large-v3</b> の両方で失敗する場合は、モデルを入れ直す前に、Whisper-WebUIだけを再起動します。</p>
+  <div class="warn"><b>共有アプリの場合：</b> 停止すると処理中の文字起こしは中断されます。ほかの利用者が作業していないことを管理者に確認してください。アンインストールやOlares本体の再起動は不要です。</div>
+  <ol>
+    <li>Olaresの <b class="ui">マーケット</b> → <b class="ui">自分のOlares</b> → <b class="ui">公式</b> で <b>Whisper-WebUI</b> を探します。別アプリの「Faster-Whisper Large V3」ではありません。</li>
+    <li>Whisper-WebUIの <b class="ui">開く</b> ボタン横のメニューで <b class="ui">停止</b> を選び、<b class="ui">停止済み</b> と表示されるまで待ちます。</li>
+    <li>同じメニューで <b class="ui">再開</b> を選びます。GPUの選択を求められた実機では、利用可能なNVIDIA GPUを選択し、<b class="ui">起動</b> を押しました。ほかのアプリやアクセラレータの設定は変更しません。</li>
+    <li><b class="ui">開く</b> が表示されたらWebUIを開き直し、短い録音を入れます。<b class="ui">Model</b> を <b>large-v3</b>、<b class="ui">Language</b> を <b>japanese</b>、<b class="ui">File Format</b> を <b>txt</b> にして生成します。出力欄の本文とTXTファイルの両方を確認します。</li>
+  </ol>
+  <div class="note"><b>復旧の確認（2026年12月18日）：</b> 停止・再開の後、同じ公開の日本語音声をWebUIでlarge-v3にかけると「こんにちは。」と表示され、<code>whisper-ja-smoke.txt</code> が生成されました。再起動前のエラーの根本原因は未特定です。</div>
+  <p>再起動後もエラーが続く場合は、管理者にエラーの時刻・アプリのバージョン・使用したモデル名を伝え、Whisper-WebUIのログを確認してもらいます。トークンや会議音声を添える必要はありません。</p>
 </section>
 </body>
 </html>
