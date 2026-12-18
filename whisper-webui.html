@@ -102,5 +102,23 @@
   <div class="note">初回はモデルの読み込みで時間がかかることがあります。話者の区別が不要なら、最初は話者分離をオンにせずに試します。</div>
   <p>関連資料：<a href="https://www.olares.com/docs/use-cases/whisper-webui">Whisper-WebUI公式ガイド</a> ／ <a href="https://www.olares.com/docs/manual/hugging-face-access">Hugging Faceアクセスの設定</a></p>
 </section>
+<section>
+  <h2>精度を優先するときは large-v3 を選ぶ</h2>
+  <ol>
+    <li>Whisper-WebUIの <b class="ui">File</b> タブで音声を入れ、<b class="ui">Model</b> で <b>large-v3</b> を選びます。日本語の会議なら <b class="ui">Language</b> は <b>japanese</b>、本文だけなら <b class="ui">File Format</b> は <b>txt</b> にします。</li>
+    <li><b class="ui">GENERATE SUBTITLE FILE</b> を押します。初回はモデルの取得で時間がかかることがあります。<b>large-v2</b> もそのまま残るので、必要なら同じ欄で戻せます。アプリの入れ直しは不要です。</li>
+  </ol>
+  <figure><img src="shots/whisper/large-v3-selection.jpg" alt="Modelでlarge-v3、Languageでjapanese、File Formatでtxtを選んだ状態"><figcaption>日本語の会議録音をTXTにする場合の画面。</figcaption></figure>
+  <div class="note">Marketで別途入れた「Faster-Whisper Large V3」と、Whisper-WebUIのモデル欄は別です。導入済みでも、そのモデルがWebUIのキャッシュにあるとは限りません。OpenAIの複数言語での評価ではlarge-v3の認識誤りはlarge-v2より相対で10〜20%少なくなりましたが、個別の録音で同じ改善が出るとは限りません。</div>
+  <h3>初回の取得で止まる場合（管理者）</h3>
+  <p>Launchpadの <b class="ui">Whisper Terminal</b> を開き、Whisper-WebUI用のキャッシュにモデルを取得します。</p>
+  <pre>hf download Systran/faster-whisper-large-v3 \
+  --cache-dir /Whisper-WebUI/models/Whisper/faster-whisper</pre>
+  <p>端末に <code>xet_get</code> と <code>Permission denied</code> が出る場合は、以下のように、そのダウンロードに限ってXetを使わずに試します。システム全体の権限や環境変数は変更しません。</p>
+  <pre>HF_HUB_DISABLE_XET=1 hf download Systran/faster-whisper-large-v3 \
+  --cache-dir /Whisper-WebUI/models/Whisper/faster-whisper</pre>
+  <p>取得が終わったらWhisper-WebUIを更新して <b>large-v3</b> を選び直し、短い録音で出力が生成されることを確認します。権限エラーが続く場合は、管理者がキャッシュの書き込み権限を確認してください。</p>
+  <p>出典：<a href="https://www.olares.com/docs/use-cases/whisper-webui#manually-download-models">Olares公式のモデル取得手順</a> ／ <a href="https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables#hfhubdisablexet">Hugging FaceのXet設定</a> ／ <a href="https://huggingface.co/openai/whisper-large-v3">OpenAIのモデル評価</a></p>
+</section>
 </body>
 </html>
