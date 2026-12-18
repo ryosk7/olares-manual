@@ -32,9 +32,13 @@ Olares（Olares One, OS 1.12.7）の基本的な使い方をまとめた、一�
 6. 動作確認の結果
 7. 注意事項・よくある質問
 
+## 録音ファイル文字起こしマニュアル
+
+[Whisper-WebUI 手順書](whisper-webui.html)：Hugging Faceの利用許可、Olaresへのトークン登録、録音済みファイルの文字起こしとモデル取得エラーの確認。
+
 ## 更新のしかた
 
-- 原稿は `manual.html`（基本操作）と `voice-input.html`（音声入力）、画像は `shots/` にあります。
+- 原稿は `manual.html`（基本操作）、`voice-input.html`（音声入力）、`whisper-webui.html`（録音ファイルの文字起こし）、画像は `shots/` にあります。
 - `main` に push すると PDF がビルドされ、Actions の成果物として確認できます。
 - 新しい版を公開するときは、変更内容をメッセージにした注釈付きタグを push します。
 
@@ -52,6 +56,8 @@ Olares（Olares One, OS 1.12.7）の基本的な使い方をまとめた、一�
   --print-to-pdf="$PWD/olares-manual.pdf" "file://$PWD/manual.html"
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
   --print-to-pdf="$PWD/olares-voice-input.pdf" "file://$PWD/voice-input.html"
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+  --print-to-pdf="$PWD/olares-whisper-webui.pdf" "file://$PWD/whisper-webui.html"
 ```
 
 ## 出典
